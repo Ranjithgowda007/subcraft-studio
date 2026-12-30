@@ -46,3 +46,15 @@ Short records explaining **why** we chose each technical decision (and what we r
 * **Context:** Catching null/undefined bugs at compile time matters when indexing into subtitle cue arrays (`cues[i]`) and handling optional WebVTT `settings`.
 * **Decision:** Enable `strict: true` and `noUncheckedIndexedAccess: true` in `tsconfig.json`, and use Tailwind CSS v4 (`@tailwindcss/vite`) for fast dark-studio styling.
 * **Why:** Forces explicit checks whenever accessing array elements or optional properties—matching the strict standards already used in `subcraft`.
+
+---
+
+## ADR-005: Dedicated Web Worker with Request-ID Race Protection
+* **Status:** Accepted (Phase 1)
+* **Context:** Parsing large `.srt`/`.vtt` files and repeatedly running `lintCues` (which segments Unicode grapheme clusters via `Intl.Segmenter`) can block the browser's main UI thread and cause typing lag or dropped frames.
+* **Decision:** Execute `parseSRT`, `parseVTT`, and `lintCues` inside a dedicated ES module **Web Worker** (`src/workers/subtitle.worker.ts`), communicating via **discriminated union** messages (`src/workers/messages.ts`) stamped with incrementing `requestId` values.
+* **Why:**
+  * Keeps scrolling, typing, and animations smooth (60fps) on the main thread.
+  * Discriminated unions guarantee compile-time type safety across `postMessage` and catch unhandled message types via `never` exhaustiveness checking.
+  * Tracking `latestParseId` / `latestLintId` prevents a slow earlier response from overwriting a newer edit (race condition).
+* **Trade-off:** Async message-passing adds slight serialization overhead (`structured clone`), which is negligible for subtitle cue arrays.

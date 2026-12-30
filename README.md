@@ -9,7 +9,7 @@ Built with **React 19, TypeScript (strict), Vite, Tailwind CSS v4, Zustand, `@ta
 ## V1 Roadmap
 
 - [x] **Phase 0:** Project scaffold, strict TypeScript config, dark studio shell, and living documentation (`SOP.md`, ADRs, Glossary).
-- [ ] **Phase 1:** Typed Web Worker running `subcraft` (`parseSRT`, `parseVTT`, `lintCues`) with request-ID race protection + drag-and-drop import & EN/Kannada sample project.
+- [x] **Phase 1:** Typed Web Worker running `subcraft` (`parseSRT`, `parseVTT`, `lintCues`) with request-ID race protection + drag-and-drop import & EN/Kannada sample project.
 - [ ] **Phase 2:** Zustand state + coalesced Undo/Redo + virtualized cue grid (`@tanstack/react-virtual`) with live CPS/CPL badges, `en`/`kn` QA profiles, and `.srt`/`.vtt` export.
 
 ## V2 Backlog (Post-V1 Launch)
