@@ -14,14 +14,16 @@
   - Request-ID race-condition guard (`isStaleResponse`)
   - Drag-and-drop import + built-in EN/Kannada sample with defects
   - Verified: `typecheck` (0 errors), `test` (4/4), `build` (worker chunk 6.87 kB)
-- [x] **GitHub Repo & CI Setup** (pending push to `origin/main`)
-  - Branch renamed to `main`
+- [x] **GitHub Repo & CI Setup** (`9a2c612`, pushed to `origin/main`)
+  - Repo live at `https://github.com/Ranjithgowda007/subcraft-studio`
   - `.github/workflows/ci.yml` configured (Node 20 & 22)
-- [ ] **Phase 2 — Zustand Store, Coalesced Undo/Redo, Virtualized Cue Grid & Export**
-  - Zustand store with `past / present / future` history (~500ms typing coalescing)
-  - `@tanstack/react-virtual` cue grid with inline text/timecode editing
-  - Live CPS/CPL pills + `en`/`kn` QA profile toggle + filterable issue panel
-  - `.srt` / `.vtt` Blob download export
+- [x] **Phase 2 — Zustand Store, Coalesced Undo/Redo, Virtualized Cue Grid & Export**
+  - Zustand store with `past / present / future` history (`500ms` typing coalescing)
+  - `@tanstack/react-virtual` cue grid with `React.memo` rows & inline text/timecode editing
+  - Live grapheme-safe CPS/CPL/duration pills + `EN 20/42` / `KN 15/35` QA profile toggle
+  - Filterable QA Inspector sidebar with click-to-jump scrolling
+  - `.srt` / `.vtt` Blob download export via `subcraft`
+  - Verified: `typecheck` (0 errors), `test` (12/12), `build` (worker 6.87 kB, app 95.16 kB gzip)
 - [ ] **V1 Launch — Deploy & Verify**
   - Connect GitHub repo to Vercel (auto-deploys on push to `main`)
   - Run `npm audit` check on dependencies

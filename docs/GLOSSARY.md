@@ -30,4 +30,15 @@ Technical terms, TypeScript patterns, and Web APIs used in **Subcraft Studio**, 
 | **Exhaustiveness Check (`never`)** | Assigning the `default` branch of a `switch` to type `never`. If you add a new message type later and forget to handle it, TypeScript refuses to compile. |
 | **Race Condition / Stale Response** | When Request #1 finishes *after* Request #2 and accidentally overwrites newer UI data. Guarded by tagging every message with a `requestId` and ignoring responses where `requestId < latestId`. |
 
-*(New entries for Zustand, Virtualization, and Undo/Redo Coalescing will be added in Phase 2.)*
+---
+
+## Phase 2 — State, Undo/Redo, Virtualization & Export
+
+| Term | Plain-English Meaning |
+| :--- | :--- |
+| **Zustand** | A lightweight React state library. Components subscribe to tiny slices of state (`useEditorStore((s) => s.locale)`) so unrelated parts don't re-render. |
+| **Immutability** | Never changing an array/object directly (no `cues[0].text = ...`); always create a new copy. Makes undo/redo and React re-render checks reliable. |
+| **Coalescing vs. Debouncing** | **Debouncing** delays running a task until typing pauses (used for our 180ms worker re-lint). **Coalescing** merges rapid updates into one undo step (`Ctrl+Z` undoes a word/phrase, not one letter). |
+| **List Virtualization** | Rendering only the ~10–15 cue rows currently visible in the viewport instead of thousands of hidden DOM nodes. |
+| **`React.memo`** | Tells React to skip re-rendering a `CueRow` if its props haven't changed when you edit a different cue. |
+| **Blob & `URL.revokeObjectURL`** | Lets the browser generate and download a `.srt`/`.vtt` file locally in memory, then frees that temporary URL afterward to avoid memory leaks. |

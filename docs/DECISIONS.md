@@ -58,3 +58,15 @@ Short records explaining **why** we chose each technical decision (and what we r
   * Discriminated unions guarantee compile-time type safety across `postMessage` and catch unhandled message types via `never` exhaustiveness checking.
   * Tracking `latestParseId` / `latestLintId` prevents a slow earlier response from overwriting a newer edit (race condition).
 * **Trade-off:** Async message-passing adds slight serialization overhead (`structured clone`), which is negligible for subtitle cue arrays.
+
+---
+
+## ADR-006: Virtualized Cue Grid with `@tanstack/react-virtual` & `React.memo`
+* **Status:** Accepted (Phase 2)
+* **Context:** Feature-film subtitle files routinely have 1,500–5,000+ cues. Rendering every row with inputs, textareas, and diagnostic badges into the DOM causes sluggish scrolling and expensive re-renders.
+* **Decision:** Render only visible cue rows (plus a small `overscan: 6` buffer) via `@tanstack/react-virtual` (`measureElement` for variable-height multi-line rows), and wrap `CueRow` in `React.memo`.
+* **Why:**
+  * Keeps DOM node count small and constant regardless of track length.
+  * Smooth scrolling and instant `scrollToIndex` when clicking issues in the QA Inspector.
+  * Pre-indexing `diagnostics` into a `Map<cueId, LintDiagnostic[]>` gives O(1) per-row lookup instead of O(n) filtering on every render.
+* **Trade-off:** Slightly more setup than `.map()`, and row heights are measured dynamically by the virtualizer.
